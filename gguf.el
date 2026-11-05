@@ -1,4 +1,4 @@
-;;; gguf.el --- Major mode for viewing GGUF file metadata  -*- lexical-binding: t; -*-
+;;; gguf.el --- Major mode for GGUF file metadata  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2026 Daniel Nagy
 
@@ -43,7 +43,9 @@
 ;;;; into memory when visiting them.
 
 (defun gguf--on-insert-file-contents (orig-fun filename &optional visit beg end replace)
-  "Advice wrapping `insert-file-contents'.
+  "Insert a placeholder for a `.gguf' file instead of its contents.
+For other files, call ORIG-FUN with FILENAME, VISIT, BEG, END, and
+REPLACE.
 
 If FILENAME ends in `.gguf', insert a tiny placeholder string
 instead of reading the actual (potentially multi-gigabyte) file.
@@ -86,10 +88,9 @@ metadata output from the `ggufmeta' binary."
   :group 'gguf)
 
 (defcustom gguf-auto-update t
-  "Non-nil means automatically re-run `ggufmeta' when the file changes.
-
-When `revert-buffer' is called (e.g. via `g'), the metadata will
-be refreshed from the `ggufmeta' binary."
+  "When non-nil, re-run `ggufmeta' automatically when the file changes.
+Calling `revert-buffer' (e.g. via `g') refreshes the metadata from
+the `ggufmeta' binary."
   :type 'boolean
   :group 'gguf)
 
@@ -107,7 +108,7 @@ be refreshed from the `ggufmeta' binary."
 
 (defun gguf--run (filename)
   "Run `ggufmeta' on FILENAME and return the output as a string.
-Raise an error if the binary is not found or exits non-zero."
+Raise an error if the binary is missing or exits non-zero."
   (let ((executable (executable-find gguf-ggufmeta-program)))
     (unless executable
       (error "Cannot find `%s' in `exec-path'.  Please install the ggufmeta binary"
@@ -131,8 +132,8 @@ Raise an error if the binary is not found or exits non-zero."
 
 (defun gguf--insert-output (filename)
   "Insert the `ggufmeta' output for FILENAME into the current buffer.
-Lines containing a colon are split using `string-split'; the key
-portion is fontified with `font-lock-keyword-face'."
+Split each line that contains a colon with `string-split', and
+fontify the key portion with `font-lock-keyword-face'."
   (let ((raw (gguf--run filename)))
     (dolist (line (split-string raw "\n" t))
       (pcase (string-split line ":" t 2)
@@ -160,7 +161,6 @@ portion is fontified with `font-lock-keyword-face'."
 ;;;###autoload
 (define-derived-mode gguf-mode special-mode "GGUF"
   "Major mode for viewing metadata of GGUF model files.
-
 This mode runs the external `ggufmeta' binary to display a
 human-readable summary of the file's metadata.  The buffer is
 read-only; use \\[gguf-refresh] (`g') to re-run the tool.
