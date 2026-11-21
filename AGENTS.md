@@ -21,10 +21,8 @@ License: AGPL-3.0-or-later.
 
 ## Rules
 
-- `git add` a new file, or `nix build` cannot see it.
 - Do not hand-bump the version. The flake passes `self` into `outputs` and derives
   `0-unstable-YYYY-MM-DD` from the source tree date, with an epoch fallback for
   non-git sources.
-- Byte-compilation warnings fail the build through
-  `turnCompilationWarningToError`. Fix them, do not silence them.
+- Never silence a byte-compile warning. Fix it.
 - The package shells out to `ggufmeta`. Do not bake the binary into the store.
