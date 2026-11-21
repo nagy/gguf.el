@@ -15,7 +15,7 @@ License: AGPL-3.0-or-later.
 
 ## Build and test
 
-- `nix flake check` — package, tests, lint, treefmt. Run before done.
+- `nix flake check` — the gate. Run before done.
 - `nix build` — the package.
 - `nix fmt` — treefmt with nixfmt. Never run formatters standalone.
 
