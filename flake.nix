@@ -51,6 +51,7 @@
 
           packages.gguf = melpaBuild {
             pname = "gguf";
+            preferLocalBuild = true;
             # Nix rejects versions Nixpkgs cannot parse. Convention for
             # unreleased packages: <upstream-version>-unstable-<YYYY-MM-DD>,
             # where the date is the last commit touching the source.
