@@ -2,11 +2,12 @@
 
 ;; Copyright (C) 2026 Daniel Nagy
 
-;; Author: Daniel Nagy
+;; Author: Daniel Nagy <danielnagy@posteo.de>
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "30.1"))
 ;; Keywords: tools, files
 ;; URL: https://github.com/nagy/gguf.el
+;; SPDX-License-Identifier: AGPL-3.0-or-later
 
 ;; This program is free software: you can redistribute it and/or modify
 ;; it under the terms of the GNU Affero General Public License as
