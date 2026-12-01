@@ -4,7 +4,7 @@
 
 `gguf.el`: Emacs Lisp package that provides a major mode for viewing metadata from
 GGUF (GPT-Generated Unified Format) model files. Shells out to the external
-`ggufmeta` binary, which stays outside the Nix store. Emacs 30.1 or newer.
+`ggufmeta` binary, which stays outside the Nix store. Emacs 31.1 or newer.
 License: AGPL-3.0-or-later.
 
 ## Layout
